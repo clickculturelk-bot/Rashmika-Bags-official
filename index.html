@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rashmika Bags | Premium Bag Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page { display: none; }
+        .page.active { display: block; }
+        .smooth-scroll { scroll-behavior: smooth; }
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 flex flex-col min-h-screen smooth-scroll">
+
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <span class="text-xl sm:text-2xl font-black tracking-wider text-amber-600 flex items-center">
+                        <i class="fa-solid fa-bag-shopping mr-2"></i>RASHMIKA BAGS
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 font-bold uppercase text-xs tracking-widest items-center">
+                    <button onclick="navigateTo('home')" class="text-slate-600 hover:text-amber-600 transition">HOME</button>
+                    <button onclick="navigateTo('shop')" class="text-slate-600 hover:text-amber-600 transition">Our Collection</button>
+                    <button onclick="navigateTo('cart')" class="text-slate-600 hover:text-amber-600 transition relative">
+                        Cart 
+                        <span id="cart-count" class="absolute -top-2 -right-4 bg-amber-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+                    <button onclick="navigateTo('profile')" id="nav-orders-btn" class="text-slate-600 hover:text-amber-600 transition hidden">My Orders</button>
+                    <button onclick="navigateTo('contact')" class="text-slate-600 hover:text-amber-600 transition">Contact Us</button>
+                    <div id="auth-status-desktop" class="flex items-center space-x-4 ml-4 pl-4 border-l border-slate-200">
+                        <button onclick="navigateTo('login')" class="text-amber-600 font-black">SIGN IN</button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <button onclick="navigateTo('cart')" class="md:hidden text-xl text-slate-700 relative p-1">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="cart-count-mobile" class="absolute -top-1 -right-2 bg-amber-600 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+                    <button id="auth-status-mobile" onclick="navigateTo('login')" class="md:hidden text-xl text-slate-700 p-1 mr-1">
+                        <i class="fa-solid fa-user"></i>
+                    </button>
+                    <a href="tel:0724916724" class="bg-amber-600 text-white px-3 py-2 sm:px-5 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm shadow-lg hover:bg-amber-700 transition white-space-nowrap flex items-center">
+                        <i class="fa-solid fa-phone mr-1.5 sm:mr-2"></i><span class="hidden xs:inline">0724 916 724</span><span class="xs:hidden">Call</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="md:hidden bg-white border-t border-slate-100 fixed bottom-0 left-0 right-0 z-50 flex justify-around items-center py-2 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+            <button onclick="navigateTo('home')" class="flex flex-col items-center text-slate-500 hover:text-amber-600 px-2 py-1">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="text-[10px] font-bold uppercase mt-1">Home</span>
+            </button>
+            <button onclick="navigateTo('shop')" class="flex flex-col items-center text-slate-500 hover:text-amber-600 px-2 py-1">
+                <i class="fa-solid fa-border-all text-lg"></i>
+                <span class="text-[10px] font-bold uppercase mt-1">Shop</span>
+            </button>
+            <button onclick="navigateTo('contact')" class="flex flex-col items-center text-slate-500 hover:text-amber-600 px-2 py-1">
+                <i class="fa-solid fa-envelope text-lg"></i>
+                <span class="text-[10px] font-bold uppercase mt-1">Contact</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="flex-grow pb-16 md:pb-0">
+
+        <section id="home" class="page active">
+            <div class="relative bg-slate-900 h-[400px] sm:h-[500px] flex items-center justify-center text-center text-white px-4" 
+                 style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1473187983305-f615310e7daa?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;">
+                <div class="max-w-3xl">
+                    <h1 class="text-4xl sm:text-5xl md:text-7xl font-black mb-4 sm:mb-6 uppercase tracking-tighter leading-none">Premium Bag Store</h1>
+                    <p class="text-sm sm:text-lg md:text-xl mb-8 sm:mb-10 text-slate-200">Crafted with Elegance, Designed for Everyday Luxury.</p>
+                    <div class="flex flex-row justify-center gap-3 sm:gap-4">
+                        <button onclick="navigateTo('shop')" class="bg-amber-600 hover:bg-amber-700 text-white font-black px-6 py-3.5 sm:px-10 sm:py-5 rounded-xl sm:rounded-2xl shadow-xl transition uppercase text-xs sm:text-sm tracking-wider sm:tracking-widest">Shop Now</button>
+                        <a href="https://wa.me/94724916724" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-6 py-3.5 sm:px-10 sm:py-5 rounded-xl sm:rounded-2xl shadow-xl transition uppercase text-xs sm:text-sm tracking-wider sm:tracking-widest flex items-center"><i class="fa-brands fa-whatsapp mr-1.5 sm:mr-2 text-base sm:text-lg"></i>WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto -mt-8 sm:mt-[-40px] relative z-10 px-4">
+                <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-[24px] shadow-2xl border border-slate-100 flex gap-4 items-center">
+                    <div class="relative w-full flex-grow">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-4.5 sm:left-5 sm:top-5 text-slate-400"></i>
+                        <input type="text" id="liveSearchInput" oninput="handleLiveSearch()" placeholder="Search bags by name, type or description..." class="w-full pl-10 pr-4 py-3 sm:pl-12 sm:pr-5 sm:py-4 border-2 border-slate-100 rounded-xl outline-none focus:border-amber-500 font-medium text-xs sm:text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-12 sm:py-20">
+                <h2 class="text-2xl sm:text-4xl font-black text-center mb-8 sm:text-16 uppercase">Browse Categories</h2>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
+                    <div onclick="filterShop('hand')" class="cursor-pointer group bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-10 hover:shadow-2xl transition duration-500 text-center">
+                        <div class="w-14 h-14 sm:w-20 sm:h-20 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-bag-shopping text-xl sm:text-3xl"></i>
+                        </div>
+                        <h3 class="font-black text-sm sm:text-xl uppercase">Hand Bags</h3>
+                    </div>
+                    <div onclick="filterShop('school')" class="cursor-pointer group bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-10 hover:shadow-2xl transition duration-500 text-center">
+                        <div class="w-14 h-14 sm:w-20 sm:h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-graduation-cap text-xl sm:text-3xl"></i>
+                        </div>
+                        <h3 class="font-black text-sm sm:text-xl uppercase">School Bags</h3>
+                    </div>
+                    <div onclick="filterShop('class')" class="cursor-pointer group bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-10 hover:shadow-2xl transition duration-500 text-center">
+                        <div class="w-14 h-14 sm:w-20 sm:h-20 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-book-open text-xl sm:text-3xl"></i>
+                        </div>
+                        <h3 class="font-black text-sm sm:text-xl uppercase">Class Bags</h3>
+                    </div>
+                    <div onclick="filterShop('travel')" class="cursor-pointer group bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-10 hover:shadow-2xl transition duration-500 text-center">
+                        <div class="w-14 h-14 sm:w-20 sm:h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-plane-up text-xl sm:text-3xl"></i>
+                        </div>
+                        <h3 class="font-black text-sm sm:text-xl uppercase">Travelling</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="login" class="page">
+            <div class="max-w-md mx-auto px-4 py-10 sm:py-16">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-[32px] shadow-xl border border-slate-100">
+                    <h2 class="text-2xl sm:text-3xl font-black text-center uppercase tracking-tighter mb-2">Welcome Back</h2>
+                    <p class="text-slate-400 text-center text-[10px] font-bold uppercase tracking-wider mb-6 sm:mb-8">Sign in to your account to order</p>
+                    <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4 sm:space-y-5">
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">Email Address</label>
+                            <input type="email" id="loginEmail" required placeholder="name@example.com" class="w-full p-3.5 sm:p-4 border-2 border-slate-100 rounded-xl sm:rounded-2xl focus:border-amber-500 outline-none font-medium text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">Password</label>
+                            <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full p-3.5 sm:p-4 border-2 border-slate-100 rounded-xl sm:rounded-2xl focus:border-amber-500 outline-none font-medium text-sm">
+                        </div>
+                        <div class="text-right">
+                            <button type="button" onclick="navigateTo('forgot-password')" class="text-xs font-black text-amber-600 hover:underline uppercase tracking-wider">Forgot Password?</button>
+                        </div>
+                        <button type="submit" id="loginBtn" class="w-full bg-slate-950 hover:bg-amber-600 text-white font-black py-3.5 sm:py-4 rounded-xl sm:rounded-2xl shadow-lg transition uppercase text-xs tracking-widest">Sign In</button>
+                    </form>
+                    <p class="text-center text-sm text-slate-500 mt-6 font-medium">Don't have an account? <button onclick="navigateTo('signup')" class="text-amber-600 font-black hover:underline">Sign Up</button></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="signup" class="page">
+            <div class="max-w-md mx-auto px-4 py-10 sm:py-16">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-[32px] shadow-xl border border-slate-100">
+                    <h2 class="text-2xl sm:text-3xl font-black text-center uppercase tracking-tighter mb-2">Create Account</h2>
+                    <p class="text-slate-400 text-center text-[10px] font-bold uppercase tracking-wider mb-6 sm:mb-8">Join us for a seamless shopping experience</p>
+                    <form id="signupForm" onsubmit="handleSignup(event)" class="space-y-4 sm:space-y-5">
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">Full Name</label>
+                            <input type="text" id="signupName" required placeholder="Your Name" class="w-full p-3.5 sm:p-4 border-2 border-slate-100 rounded-xl sm:rounded-2xl focus:border-amber-500 outline-none font-medium text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">Email Address</label>
+                            <input type="email" id="signupEmail" required placeholder="name@example.com" class="w-full p-3.5 sm:p-4 border-2 border-slate-100 rounded-xl sm:rounded-2xl focus:border-amber-500 outline-none font-medium text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">Password</label>
+                            <input type="password" id="signupPassword" required minlength="6" placeholder="Minimum 6 characters" class="w-full p-3.5 sm:p-4 border-2 border-slate-100 rounded-xl sm:rounded-2xl focus:border-amber-500 outline-none font-medium text-sm">
+                        </div>
+                        <button type="submit" id="signupBtn" class="w-full bg-slate-950 hover:bg-amber-600 text-white font-black py-3.5 sm:py-4 rounded-xl sm:rounded-2xl shadow-lg transition uppercase text-xs tracking-widest">Register Now</button>
+                    </form>
+                    <p class="text-center text-sm text-slate-500 mt-6 font-medium">Already have an account? <button onclick="navigateTo('login')" class="text-amber-600 font-black hover:underline">Sign In</button></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="forgot-password" class="page">
+            <div class="max-w-md mx-auto px-4 py-10 sm:py-16">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-[32px] shadow-xl border border-slate-100">
+                    <h2 class="text-2xl sm:text-3xl font-black text-center uppercase tracking-tighter mb-2">Reset Password</h2>
+                    <p class="text-slate-400 text-center text-[10px] font-bold uppercase tracking-wider mb-6 sm:mb-8">Enter your email to reset your password</p>
+                    <form id="resetForm" onsubmit="handleResetPassword(event)" class="space-y-4 sm:space-y-5">
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">Email Address</label>
+                            <input type="email" id="resetEmail" required placeholder="name@example.com" class="w-full p-3.5 sm:p-4 border-2 border-slate-100 rounded-xl sm:rounded-2xl focus:border-amber-500 outline-none font-medium text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">New Password</label>
+                            <input type="password" id="resetNewPassword" required minlength="6" placeholder="Enter new password" class="w-full p-3.5 sm:p-4 border-2 border-slate-100 rounded-xl sm:rounded-2xl focus:border-amber-500 outline-none font-medium text-sm">
+                        </div>
+                        <button type="submit" id="resetBtn" class="w-full bg-slate-950 hover:bg-amber-600 text-white font-black py-3.5 sm:py-4 rounded-xl sm:rounded-2xl shadow-lg transition uppercase text-xs tracking-widest">Update Password</button>
+                    </form>
+                    <p class="text-center text-sm text-slate-500 mt-6 font-medium"><button onclick="navigateTo('login')" class="text-amber-600 font-black hover:underline uppercase text-xs"><i class="fa-solid fa-arrow-left mr-1"></i> Back to Sign In</button></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="shop" class="page">
+            <div class="max-w-7xl mx-auto px-4 py-8 sm:py-12">
+                <div class="flex flex-col lg:flex-row justify-between items-center mb-8 sm:mb-12 gap-4 sm:gap-6">
+                    <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tighter text-center lg:text-left">Our Collection</h2>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full lg:w-auto">
+                        <select id="priceSorter" onchange="handleSortChange()" class="w-full sm:w-auto p-3 bg-white border-2 border-slate-100 rounded-xl font-bold text-xs uppercase outline-none text-slate-700 shadow-sm">
+                            <option value="default">Sort By: Default</option>
+                            <option value="low">Price: Low to High</option>
+                            <option value="high">Price: High to Low</option>
+                        </select>
+                        <div class="flex flex-wrap justify-center gap-1.5 bg-white p-1.5 rounded-2xl shadow-md border border-slate-100 w-full sm:w-auto">
+                            <button onclick="changeCategoryFilter('all')" class="flex-grow sm:flex-grow-0 px-3 py-2 sm:px-5 sm:py-3 rounded-xl text-[10px] sm:text-xs font-black uppercase hover:bg-slate-100 transition">All</button>
+                            <button onclick="changeCategoryFilter('hand')" class="flex-grow sm:flex-grow-0 px-3 py-2 sm:px-5 sm:py-3 rounded-xl text-[10px] sm:text-xs font-black uppercase hover:bg-slate-100 transition">Hand</button>
+                            <button onclick="changeCategoryFilter('school')" class="flex-grow sm:flex-grow-0 px-3 py-2 sm:px-5 sm:py-3 rounded-xl text-[10px] sm:text-xs font-black uppercase hover:bg-slate-100 transition">School</button>
+                            <button onclick="changeCategoryFilter('class')" class="flex-grow sm:flex-grow-0 px-3 py-2 sm:px-5 sm:py-3 rounded-xl text-[10px] sm:text-xs font-black uppercase hover:bg-slate-100 transition">Class</button>
+                            <button onclick="changeCategoryFilter('travel')" class="flex-grow sm:flex-grow-0 px-3 py-2 sm:px-5 sm:py-3 rounded-xl text-[10px] sm:text-xs font-black uppercase hover:bg-slate-100 transition">Travel</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="shop-loading-status" class="text-center text-slate-500 font-bold py-12 hidden">
+                    <i class="fa-solid fa-spinner fa-spin mr-2"></i> Loading items from Google Sheet...
+                </div>
+                
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10 mb-20"></div>
+            </div>
+        </section>
+
+        <section id="product-details" class="page">
+            <div class="max-w-6xl mx-auto px-4 py-8 sm:py-12">
+                <button onclick="navigateTo('shop')" class="mb-6 inline-flex items-center text-xs sm:text-sm font-black text-slate-600 hover:text-amber-600 transition uppercase">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Back to Collection
+                </button>
+                <div class="bg-white rounded-3xl sm:rounded-[40px] shadow-xl p-5 sm:p-8 md:p-12 border border-slate-100 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-12 mb-8 sm:mb-12">
+                    <div>
+                        <div class="h-[280px] sm:h-[400px] rounded-2xl sm:rounded-3xl bg-slate-100 overflow-hidden mb-4 shadow-sm">
+                            <img id="detail-main-img" src="" class="w-full h-full object-cover" alt="Main Image">
+                        </div>
+                        <div id="detail-thumbnails" class="grid grid-cols-4 gap-3"></div>
+                    </div>
+                    <div class="flex flex-col justify-between">
+                        <div>
+                            <span id="detail-category" class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest inline-block mb-3">Category</span>
+                            <h2 id="detail-title" class="text-2xl sm:text-4xl font-black text-slate-900 uppercase tracking-tighter mb-2">Product Name</h2>
+                            <div id="detail-price" class="text-2xl sm:text-3xl font-black text-amber-600 mb-2">LKR 0.00</div>
+                            <div id="detail-stock-status" class="text-xs sm:text-sm font-bold mb-4 sm:mb-6"></div>
+                            <hr class="border-slate-100 mb-4 sm:mb-6">
+                            <h4 class="font-black uppercase text-[10px] tracking-widest text-slate-400 mb-2">Product Description</h4>
+                            <p id="detail-desc" class="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm mb-6 sm:mb-8">Product specification text...</p>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <button id="detail-buy-btn" onclick="" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-black py-3.5 sm:py-4 rounded-xl sm:rounded-2xl shadow-xl transition uppercase text-xs sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                                Buy It Now <i class="fa-solid fa-bolt ml-2"></i>
+                            </button>
+                            <button id="detail-add-btn" onclick="" class="w-full bg-slate-950 hover:bg-slate-800 text-white font-black py-3.5 sm:py-4 rounded-xl sm:rounded-2xl shadow-xl transition uppercase text-xs sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                                Add To Shopping Cart <i class="fa-solid fa-basket-shopping ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-5 sm:p-8 md:p-12 shadow-xl border border-slate-100">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tighter mb-6">Customer Reviews</h3>
+                    <div id="reviews-list" class="space-y-6 divide-y divide-slate-100"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile" class="page">
+            <div class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+                <div class="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-[32px] shadow-xl border border-slate-100 mb-6 sm:mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tighter mb-4">My Account</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 sm:p-6 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold">
+                        <div><span class="text-slate-400 uppercase text-[10px] block mb-1">Name</span> <span id="prof-name" class="text-slate-900"></span></div>
+                        <div><span class="text-slate-400 uppercase text-[10px] block mb-1">Email</span> <span id="prof-email" class="text-slate-900 break-all"></span></div>
+                    </div>
+                </div>
+                <div class="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-[32px] shadow-xl border border-slate-100">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tighter mb-6">Order History</h3>
+                    <div id="order-history-container" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="page">
+            <div class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+                <h2 class="text-3xl sm:text-4xl font-black uppercase mb-6 sm:mb-8 text-center">Your Shopping Cart</h2>
+                <div id="cart-container" class="bg-white rounded-2xl sm:rounded-[32px] shadow-xl p-4 sm:p-6 border border-slate-100"></div>
+            </div>
+        </section>
+
+        <section id="checkout" class="page">
+            <div class="max-w-4xl mx-auto px-4 py-6 sm:py-12">
+                <div class="bg-white p-5 sm:p-8 md:p-16 rounded-3xl sm:rounded-[40px] shadow-2xl border border-slate-50">
+                    
+                    <div class="mb-6 sm:mb-10 p-4 sm:p-6 bg-amber-50 rounded-2xl sm:rounded-3xl border border-amber-200">
+                        <h3 class="text-base sm:text-lg font-black text-amber-800 uppercase tracking-wider mb-4">
+                            <i class="fa-solid fa-university mr-2"></i>Bank Transfer Details
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs sm:text-sm font-medium text-slate-700">
+                            <div><span class="text-[10px] sm:text-xs uppercase text-slate-400 block font-bold">Bank Name</span> Commercial Bank</div>
+                            <div><span class="text-[10px] sm:text-xs uppercase text-slate-400 block font-bold">Account Name</span> Rashmika Bags</div>
+                            <div><span class="text-[10px] sm:text-xs uppercase text-slate-400 block font-bold">Account Number</span> 8010XXXXXX</div>
+                            <div><span class="text-[10px] sm:text-xs uppercase text-slate-400 block font-bold">Branch</span> Negombo</div>
+                        </div>
+                        <p class="text-[10px] sm:text-xs text-amber-700 mt-4 font-bold uppercase"><i class="fa-solid fa-circle-info mr-1"></i> Please deposit the exact total amount and upload the payment receipt below.</p>
+                    </div>
+                    
+                    <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="space-y-6 sm:space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
+                            <div class="md:col-span-2">
+                                <label class="block text-[10px] font-black uppercase text-slate-400 mb-2">Items Ordered Summary</label>
+                                <textarea id="selectedBag" readonly rows="2" class="w-full p-4 sm:p-5 bg-slate-50 border-2 border-slate-100 rounded-xl sm:rounded-2xl font-bold text-amber-700 outline-none resize-none text-xs sm:text-sm"></textarea>
+                                <input type="hidden" id="selectedBagImg">
+                                <input type="hidden" id="orderedItemsJson">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-[10px] font-black uppercase text-slate-400 mb-2">Total Amount Payable (LKR)</label>
+                                <input type="text" id="totalPrice" readonly class="w-full p-4 sm:p-5 bg-amber-50 border-2 border-amber-100 text-amber-700 rounded-xl sm:rounded-2xl font-black outline-none text-xl sm:text-2xl">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-[10px] font-black uppercase text-slate-400 mb-2">Full Name</label>
+                                <input type="text" id="custName" required class="w-full p-4 sm:p-5 border-2 border-slate-100 rounded-xl sm:rounded-2xl focus:border-amber-500 outline-none transition font-medium text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black uppercase text-slate-400 mb-2">Phone Number (10 Digits)</label>
+                                <input type="tel" id="custPhone" required maxlength="10" placeholder="e.g. 0724916724" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" class="w-full p-4 sm:p-5 border-2 border-slate-100 rounded-xl sm:rounded-2xl focus:border-amber-500 outline-none transition font-black text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black uppercase text-slate-400 mb-2">Town / City</label>
+                                <input type="text" id="custCity" required placeholder="Negombo / Colombo" class="w-full p-4 sm:p-5 border-2 border-slate-100 rounded-xl sm:rounded-2xl focus:border-amber-500 outline-none transition font-medium text-sm">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-[10px] font-black uppercase text-slate-400 mb-2">Delivery Address</label>
+                                <textarea id="custAddress" rows="3" required placeholder="Enter complete delivery address" class="w-full p-4 sm:p-5 border-2 border-slate-100 rounded-xl sm:rounded-2xl focus:border-amber-500 outline-none transition font-medium text-sm"></textarea>
+                            </div>
+                            <div class="md:col-span-2 bg-slate-50 p-4 sm:p-6 rounded-xl sm:rounded-2xl border-2 border-dashed border-slate-200">
+                                <label class="block text-[11px] font-black uppercase text-slate-600 mb-2">Upload Bank Transfer Receipt/Slip</label>
+                                <input type="file" id="slipFile" accept="image/*" required class="block w-full text-xs sm:text-sm text-slate-500 file:mr-4 file:py-2 file:px-3 sm:file:py-2.5 sm:file:px-4 file:rounded-xl file:border-0 file:text-[10px] sm:file:text-xs file:font-black file:bg-slate-900 file:text-white transition">
+                            </div>
+                        </div>
+                        <button type="submit" id="submitBtn" class="w-full bg-slate-950 hover:bg-amber-600 text-white font-black py-4 sm:py-6 rounded-xl sm:rounded-[20px] shadow-2xl transition text-base sm:text-xl uppercase tracking-wider sm:tracking-[0.2em]">
+                            Confirm Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page">
+            <div class="max-w-6xl mx-auto px-4 py-12 sm:py-24 text-center">
+                <h2 class="text-3xl sm:text-5xl font-black mb-10 sm:mb-16 uppercase">Contact Us</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12">
+                    <div class="bg-white p-8 sm:p-12 rounded-2xl sm:rounded-[40px] shadow-lg border border-slate-100">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 bg-amber-100 text-amber-600 rounded-2xl sm:rounded-3xl flex items-center justify-center mx-auto mb-6 sm:mb-8">
+                            <i class="fa-solid fa-phone-volume text-2xl sm:text-3xl"></i>
+                        </div>
+                        <p class="text-xl sm:text-2xl font-black">0724 916 724</p>
+                    </div>
+                    <div class="bg-white p-8 sm:p-12 rounded-2xl sm:rounded-[40px] shadow-lg border border-slate-100">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 bg-blue-100 text-blue-600 rounded-2xl sm:rounded-3xl flex items-center justify-center mx-auto mb-6 sm:mb-8">
+                            <i class="fa-solid fa-location-dot text-2xl sm:text-3xl"></i>
+                        </div>
+                        <p class="text-base sm:text-lg font-black leading-tight">119/A Dalupatha Road,<br>Kurana, Katunayaka</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-500 py-12 sm:py-16 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <span class="text-2xl sm:text-3xl font-black text-white tracking-tighter">RASHMIKA BAGS</span>
+            <p class="text-[9px] sm:text-[10px] uppercase font-bold text-slate-700 mt-4">&copy; 2026 Rashmika Bags.</p>
+        </div>
+    </footer>
+
+    <div id="customModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-[100] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl sm:rounded-[40px] p-6 sm:p-10 max-w-sm w-full text-center border border-slate-100">
+            <div id="modalIcon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6"></div>
+            <h3 id="modalTitle" class="text-xl sm:text-2xl font-black mb-2 sm:mb-3 uppercase"></h3>
+            <p id="modalMessage" class="text-slate-500 text-xs sm:text-sm mb-6 sm:mb-8"></p>
+            <button onclick="closeModal()" class="w-full bg-slate-900 hover:bg-amber-600 text-white font-black py-3.5 sm:py-4 rounded-xl sm:rounded-2xl transition uppercase text-xs">Got It</button>
+        </div>
+    </div>
+
+    <script>
+        const SIGNUP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwzt5lfJJwLsN8gHad-TV5zRdAaHVdozHBC14lJa1keipFh31Ud99GeytsHczXyZ7ia/exec';
+        const ORDER_SCRIPT_URL  = 'https://script.google.com/macros/s/AKfycbzgacLD15ul5KOvxpdVJ1Uym8cYl3pnsAsU_GDlkHT25GsOlmwpVgY6IGcfstPFI-qR/exec';
+        const PRODUCT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwAiNEnnpT2dg9mH0sfiHVYXxOLGHDtUU7rcpRiWYdiXwhuZm4DHwqyxyD-tWcvDP8Scw/exec';
+
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let localOrdersTable = JSON.parse(localStorage.getItem('localOrdersTable')) || [];
+        let products = [];
+        let cart = [];
+        let currentFilterCategory = 'all';
+        let isSearching = false;
+        let searchedProducts = [];
+
+        async function fetchProductsFromSheet() {
+            const loadingStatus = document.getElementById('shop-loading-status');
+            if (loadingStatus) loadingStatus.classList.remove('hidden');
+            
+            try {
+                const response = await fetch(PRODUCT_SHEET_URL);
+                if (!response.ok) throw new Error('Network response was not ok');
+                let fetchedProducts = await response.json();
+                
+                if (Array.isArray(fetchedProducts) && fetchedProducts.length > 0) {
+                    products = fetchedProducts.map(p => ({
+                        id: p.id !== undefined && p.id !== "" ? Number(p.id) : Math.floor(Math.random() * 10000),
+                        name: p.name || "Unnamed Product",
+                        category: (p.category || "hand").toLowerCase().trim(),
+                        price: p.price !== undefined && p.price !== "" ? Number(p.price) : 0,
+                        qtyAvailable: p.qtyAvailable !== undefined && p.qtyAvailable !== "" ? Number(p.qtyAvailable) : 5, 
+                        img: p.img || "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80",
+                        desc: p.desc || "No description available."
+                    }));
+                    renderProducts();
+                    return;
+                }
+                throw new Error('Invalid array structure from sheet');
+            } catch (err) {
+                console.error("Error fetching products, using fallback data", err);
+                products = [
+                    { id: 1, name: "Premium Leather Tote", category: "hand", price: 4500, qtyAvailable: 5, img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80", desc: "High-grade premium leather handbag for formal and office wear." },
+                    { id: 2, name: "Classic Elegant Satchel", category: "hand", price: 3800, qtyAvailable: 8, img: "https://images.unsplash.com/photo-1566150905458-1bf1fc15aae9?auto=format&fit=crop&w=500&q=80", desc: "Timeless elegant satchel featuring golden buckles and adjustable straps." },
+                    { id: 3, name: "Luxury Evening Clutch", category: "hand", price: 2900, qtyAvailable: 12, img: "https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=500&q=80", desc: "Glittering premium clutch bag perfect for weddings and evening parties." },
+                    { id: 4, name: "Casual Shoulder Hobo Bag", category: "hand", price: 3400, qtyAvailable: 6, img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=80", desc: "Spacious everyday lightweight shoulder bag made from durable soft leather." },
+                    { id: 5, name: "Mini Crossbody Purse", category: "hand", price: 2200, qtyAvailable: 15, img: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&fit=crop&w=500&q=80", desc: "Compact and stylish crossbody purse for carrying your daily essentials safely." },
+                    { id: 6, name: "Ergonomic Orthopedic Backpack", category: "school", price: 4200, qtyAvailable: 7, img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80", desc: "Spine protection design with breathable cushions for school kids." },
+                    { id: 7, name: "Waterproof Student Daypack", category: "school", price: 3500, qtyAvailable: 10, img: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=500&q=80", desc: "Heavy-duty waterproof material with multiple compartments for books." },
+                    { id: 8, name: "Cute Cartoon Kids Pack", category: "school", price: 2600, qtyAvailable: 4, img: "https://images.unsplash.com/photo-1575410223595-dfbf173be5c1?auto=format&fit=crop&w=500&q=80", desc: "Delightful animated character theme backpack for nursery and primary school children." },
+                    { id: 9, name: "Junior High Sturdy Bag", category: "school", price: 3900, qtyAvailable: 9, img: "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=500&q=80", desc: "Reinforced stitches and double-layer base designed to withstand heavy textbooks." },
+                    { id: 10, name: "Lightweight Highschool Pack", category: "school", price: 3100, qtyAvailable: 14, img: "https://images.unsplash.com/photo-1546938217-0d4a40594483?auto=format&fit=crop&w=500&q=80", desc: "Trendy minimalist aesthetic bag with specialized internal organizers." },
+                    { id: 11, name: "Smart Laptop Messenger", category: "class", price: 4800, qtyAvailable: 6, img: "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=500&q=80", desc: "Professional messenger bag with a padded sleeve for 15.6 inch laptops." },
+                    { id: 12, name: "Canvas Tuition Tote", category: "class", price: 1800, qtyAvailable: 20, img: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80", desc: "Eco-friendly premium washable thick canvas bag for notebooks and files." },
+                    { id: 13, name: "Modern Tech Backpack", category: "class", price: 5500, qtyAvailable: 5, img: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=500&q=80", desc: "Equipped with an external USB charging port and anti-theft hidden pockets." },
+                    { id: 14, name: "Sleek Institute Document Bag", category: "class", price: 2700, qtyAvailable: 11, img: "https://images.unsplash.com/photo-1606513542745-9762983b3132?auto=format&fit=crop&w=500&q=80", desc: "Perfect structure for A4 documents, tablets, stationery, and small gadgets." },
+                    { id: 15, name: "Urban College Sling Bag", category: "class", price: 3200, qtyAvailable: 8, img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=500&q=80", desc: "Stylish cross-body sling bag tailored for modern institute and university students." },
+                    { id: 16, name: "Weekend Duffel Overnighter", category: "travel", price: 6500, qtyAvailable: 4, img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80", desc: "Large spacious premium duffel bag crafted for short weekend trips and gym." },
+                    { id: 17, name: "Heavy Duty Hiking Rucksack", category: "travel", price: 8900, qtyAvailable: 3, img: "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=500&q=80", desc: "65L massive tracking rucksack with rain cover protection and gear loops." },
+                    { id: 18, name: "Premium Hardshell Suitcase", category: "travel", price: 12500, qtyAvailable: 5, img: "https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&fit=crop&w=500&q=80", desc: "360-degree silent spinner wheels luggage case with built-in secure TSA lock." },
+                    { id: 19, name: "Compact Folding Travel Pouch", category: "travel", price: 1900, qtyAvailable: 18, img: "https://images.unsplash.com/photo-1527736947477-2790e28f1433?auto=format&fit=crop&w=500&q=80", desc: "Water-resistant compact packing organizer cubes for toiletry and cosmetics." },
+                    { id: 20, name: "Adventure Crossbody Pack", category: "travel", price: 3600, qtyAvailable: 9, img: "https://images.unsplash.com/photo-1575844693280-ad7b08a10165?auto=format&fit=crop&w=500&q=80", desc: "Comfortable ergonomic sling bag ideal for sightseeing tours and secure flights." }
+                ];
+                renderProducts();
+            } finally {
+                if (loadingStatus) loadingStatus.classList.add('hidden');
+            }
+        }
+
+        function updateAuthUI() {
+            const desktopContainer = document.getElementById('auth-status-desktop');
+            const mobileBtn = document.getElementById('auth-status-mobile');
+            const navOrdersBtn = document.getElementById('nav-orders-btn');
+
+            if (currentUser) {
+                desktopContainer.innerHTML = `
+                    <button onclick="navigateTo('profile')" class="text-slate-700 font-bold text-xs uppercase mr-2">Dashboard</button>
+                    <button onclick="handleLogoutUser()" class="text-rose-600 font-black text-xs">LOGOUT</button>
+                `;
+                mobileBtn.innerHTML = '<i class="fa-solid fa-user-check text-amber-600"></i>';
+                mobileBtn.setAttribute('onclick', "navigateTo('profile')");
+                if(navOrdersBtn) navOrdersBtn.classList.remove('hidden');
+                
+                const pName = document.getElementById('prof-name');
+                const pEmail = document.getElementById('prof-email');
+                if (pName) pName.innerText = currentUser.name;
+                if (pEmail) pEmail.innerText = currentUser.email;
+                renderOrderHistory();
+            } else {
+                desktopContainer.innerHTML = `<button onclick="navigateTo('login')" class="text-amber-600 font-black">SIGN IN</button>`;
+                mobileBtn.innerHTML = '<i class="fa-solid fa-user"></i>';
+                mobileBtn.setAttribute('onclick', "navigateTo('login')");
+                if(navOrdersBtn) navOrdersBtn.classList.add('hidden');
+            }
+        }
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+            if(pageId === 'cart') renderCart();
+            if(pageId === 'profile') renderOrderHistory();
+        }
+
+        async function handleSignup(e) {
+            e.preventDefault();
+            const btn = document.getElementById('signupBtn');
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+            const password = document.getElementById('signupPassword').value;
+
+            btn.disabled = true;
+            btn.innerHTML = "Syncing with Database...";
+
+            try {
+                const payload = { action: "signup", name: name, email: email, password: password };
+                const response = await fetch(SIGNUP_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                if (result.status === "success") {
+                    showModal("Success!", "Account registered successfully. Please Sign In.", "success");
+                    document.getElementById('signupForm').reset();
+                    navigateTo('login');
+                } else {
+                    showModal("Failed", result.message || "Registration failed.", "error");
+                }
+            } catch (err) {
+                showModal("Database Error", "Could not connect to Users server.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = "Register Now";
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+
+            btn.disabled = true;
+            btn.innerHTML = "Verifying Credentials...";
+
+            try {
+                const payload = { action: "login", email: email, password: password };
+                const response = await fetch(SIGNUP_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                if (result.status === "success") {
+                    currentUser = { name: result.name, email: email };
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    updateAuthUI();
+                    showModal("Welcome Back!", `Logged in successfully as ${result.name}`, "success");
+                    navigateTo('home');
+                    document.getElementById('loginForm').reset();
+                } else {
+                    showModal("Failed", result.message || "Invalid Email or Password.", "error");
+                }
+            } catch (err) {
+                showModal("Database Error", "Could not connect to verification server.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = "Sign In";
+            }
+        }
+
+        async function handleResetPassword(e) {
+            e.preventDefault();
+            const btn = document.getElementById('resetBtn');
+            const email = document.getElementById('resetEmail').value.trim().toLowerCase();
+            const newPassword = document.getElementById('resetNewPassword').value;
+
+            btn.disabled = true;
+            btn.innerHTML = "Updating Database...";
+
+            try {
+                const payload = { action: "reset", email: email, password: newPassword };
+                const response = await fetch(SIGNUP_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                if (result.status === "success") {
+                    showModal("Updated", "Password updated successfully. Please Sign In.", "success");
+                    navigateTo('login');
+                    document.getElementById('resetForm').reset();
+                } else {
+                    showModal("Error", result.message || "Account not found.", "error");
+                }
+            } catch (err) {
+                showModal("Database Error", "Could not connect to server.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = "Update Password";
+            }
+        }
+
+        function handleLogoutUser() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateAuthUI();
+            navigateTo('home');
+        }
+
+        function handleLiveSearch() {
+            const query = document.getElementById('liveSearchInput').value.toLowerCase().trim();
+            if (query === "") { 
+                isSearching = false;
+                renderProducts(currentFilterCategory); 
+                return; 
+            }
+            isSearching = true;
+            navigateTo('shop');
+            searchedProducts = products.filter(p => p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query));
+            handleSortChange();
+        }
+
+        function filterShop(categoryName) {
+            document.getElementById('liveSearchInput').value = "";
+            isSearching = false;
+            navigateTo('shop');
+            changeCategoryFilter(categoryName);
+        }
+
+        function changeCategoryFilter(categoryName) {
+            currentFilterCategory = categoryName;
+            renderProducts(categoryName);
+        }
+
+        function handleSortChange() { 
+            renderProducts(currentFilterCategory); 
+        }
+
+        function renderProducts(filter = 'all') {
+            let dataset = isSearching ? [...searchedProducts] : (filter === 'all' ? [...products] : products.filter(p => p.category === filter));
+            const sortMode = document.getElementById('priceSorter').value;
+            if (sortMode === 'low') dataset.sort((a, b) => a.price - b.price);
+            if (sortMode === 'high') dataset.sort((a, b) => b.price - a.price);
+            injectGridHTML(dataset);
+        }
+
+        function injectGridHTML(itemList) {
+            const grid = document.getElementById('product-grid');
+            if (itemList.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-center text-slate-400 py-12 font-medium">No bags found in this category.</p>`;
+                return;
+            }
+            grid.innerHTML = itemList.map(p => {
+                const isOutOfStock = p.qtyAvailable <= 0;
+                const priceDisplay = isOutOfStock 
+                    ? `<span class="text-rose-600 font-extrabold text-xs bg-rose-50 px-2 py-1 rounded">OUT OF STOCK</span>` 
+                    : `LKR ${Number(p.price).toLocaleString()}`;
+                
+                const stockBadge = isOutOfStock 
+                    ? `<span class="text-[9px] text-rose-600 bg-rose-100 px-2 py-0.5 rounded-full font-bold">Sold Out</span>`
+                    : `<span class="text-[9px] text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full font-bold">${p.qtyAvailable} Left</span>`;
+
+                return `
+                <div class="bg-white rounded-2xl sm:rounded-[32px] border p-4 sm:p-6 flex flex-col justify-between group shadow-sm hover:shadow-xl transition relative">
+                    <div class="absolute top-3 right-3 z-10">${stockBadge}</div>
+                    <div class="cursor-pointer" onclick="viewProductDetails(${p.id})">
+                        <img src="${p.img}" class="h-40 sm:h-48 w-full object-cover rounded-xl sm:rounded-2xl mb-3 sm:mb-4 ${isOutOfStock ? 'grayscale opacity-60' : ''}">
+                        <h4 class="font-black uppercase text-sm sm:text-lg text-slate-900 line-clamp-1">${p.name}</h4>
+                        <div class="text-base sm:text-xl font-black text-amber-600 mb-2">${priceDisplay}</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mt-1 sm:mt-2">
+                        <button onclick="buyNowDirectly(${p.id})" ${isOutOfStock ? 'disabled' : ''} class="bg-amber-600 text-white py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs uppercase font-black hover:bg-amber-700 transition disabled:opacity-40 disabled:cursor-not-allowed">Buy Now</button>
+                        <button onclick="addToCart(${p.id})" ${isOutOfStock ? 'disabled' : ''} class="bg-slate-950 text-white py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs uppercase font-black hover:bg-slate-800 transition disabled:opacity-40 disabled:cursor-not-allowed">+ Cart</button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function viewProductDetails(productId) {
+            const p = products.find(prod => prod.id === productId);
+            if (!p) return;
+            const isOutOfStock = p.qtyAvailable <= 0;
+
+            document.getElementById('detail-title').innerText = p.name;
+            document.getElementById('detail-price').innerHTML = isOutOfStock 
+                ? `<span class="text-rose-600 bg-rose-50 px-4 py-1.5 rounded-xl text-xl font-black">OUT OF STOCK</span>`
+                : "LKR " + Number(p.price).toLocaleString();
+            
+            const stockStatusContainer = document.getElementById('detail-stock-status');
+            if(isOutOfStock) {
+                stockStatusContainer.innerHTML = `<span class="text-rose-600 font-bold">This item is currently unavailable.</span>`;
+            } else {
+                stockStatusContainer.innerHTML = `<span class="text-emerald-600 font-bold">In Stock: Only ${p.qtyAvailable} items available!</span>`;
+            }
+
+            document.getElementById('detail-desc').innerText = p.desc;
+            document.getElementById('detail-main-img').src = p.img;
+            document.getElementById('detail-main-img').className = `w-full h-full object-cover ${isOutOfStock ? 'grayscale opacity-75' : ''}`;
+            document.getElementById('detail-category').innerText = p.category;
+            
+            const buyBtn = document.getElementById('detail-buy-btn');
+            const addBtn = document.getElementById('detail-add-btn');
+
+            if(isOutOfStock) {
+                buyBtn.disabled = true;
+                addBtn.disabled = true;
+            } else {
+                buyBtn.disabled = false;
+                addBtn.disabled = false;
+                buyBtn.setAttribute('onclick', `buyNowDirectly(${p.id})`);
+                addBtn.setAttribute('onclick', `addToCart(${p.id})`);
+            }
+            
+            const thumbContainer = document.getElementById('detail-thumbnails');
+            thumbContainer.innerHTML = `
+                <div class="h-16 sm:h-20 rounded-xl bg-slate-100 overflow-hidden cursor-pointer border-2 border-amber-500 shadow-sm">
+                    <img src="${p.img}" class="w-full h-full object-cover" alt="Thumb">
+                </div>
+            `; 
+
+            renderProductReviews(p.name);
+            navigateTo('product-details');
+        }
+
+        function buyNowDirectly(productId) {
+            if (!currentUser) { 
+                showModal("Error", "Please Sign In first to finalize your order.", "error"); 
+                navigateTo('login'); 
+                return; 
+            }
+            const product = products.find(p => p.id === productId);
+            if(!product) return;
+
+            if (product.qtyAvailable <= 0) {
+                showModal("Out of Stock", "Sorry, this item just went out of stock.", "error");
+                return;
+            }
+            
+            document.getElementById('selectedBag').value = `${product.name} (x1)`;
+            document.getElementById('selectedBagImg').value = product.img;
+            document.getElementById('totalPrice').value = "LKR " + product.price.toLocaleString();
+            document.getElementById('custName').value = currentUser.name;
+            document.getElementById('custCity').value = ""; 
+            
+            document.getElementById('orderedItemsJson').value = JSON.stringify([{ id: product.id, qty: 1 }]);
+            navigateTo('checkout');
+        }
+
+        function renderProductReviews(productName) {
+            const reviewsList = document.getElementById('reviews-list');
+            const sampleReviews = [
+                { name: "Nimali Silva", rating: 5, comment: "Highly recommended! The fabric quality is top-notch and looks very elegant.", date: "2 weeks ago" },
+                { name: "Kasun Perera", rating: 4, comment: "Good quality bag for daily use. Value for money.", date: "1 week ago" }
+            ];
+            
+            reviewsList.innerHTML = sampleReviews.map(r => `
+                <div class="pt-4 sm:pt-6 first:pt-0">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h5 class="font-black text-slate-900 text-xs sm:text-sm">${r.name}</h5>
+                            <div class="text-amber-500 text-[10px] sm:text-xs mt-0.5">
+                                ${'<i class="fa-solid fa-star"></i>'.repeat(r.rating)}
+                                ${'<i class="fa-regular fa-star"></i>'.repeat(5 - r.rating)}
+                            </div>
+                        </div>
+                        <span class="text-slate-400 text-[10px] font-bold uppercase">${r.date}</span>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">${r.comment}</p>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            if (product.qtyAvailable <= 0) {
+                showModal("Out of Stock", "This item is out of stock.", "error");
+                return;
+            }
+
+            const exist = cart.find(item => item.id === productId);
+            const currentCartQty = exist ? exist.qty : 0;
+
+            if (currentCartQty + 1 > product.qtyAvailable) {
+                showModal("Limit Reached", `Cannot add more items. Only ${product.qtyAvailable} available in stock.`, "error");
+                return;
+            }
+
+            if(exist) exist.qty += 1; else cart.push({ ...product, qty: 1 });
+            updateCartBadge();
+            showModal("Success", "Item added to cart.", "success");
+        }
+
+        function updateCartBadge() {
+            const count = cart.reduce((acc, c) => acc + c.qty, 0);
+            const b = document.getElementById('cart-count');
+            const mb = document.getElementById('cart-count-mobile');
+            if(count > 0) { b.innerText = count; b.classList.remove('hidden'); mb.innerText = count; mb.classList.remove('hidden'); }
+            else { b.classList.add('hidden'); mb.classList.add('hidden'); }
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-container');
+            if(cart.length === 0) { container.innerHTML = `<p class="text-center text-slate-400 py-6 text-sm">Your shopping cart is currently empty.</p>`; return; }
+            let total = 0;
+            let html = '<div class="divide-y divide-slate-100">';
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                html += `
+                    <div class="py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 font-medium text-xs sm:text-sm">
+                        <div class="flex items-center gap-3 flex-grow w-full sm:w-auto">
+                            <img src="${item.img}" class="w-10 h-10 sm:w-12 sm:h-12 object-cover rounded-lg shadow-sm flex-shrink-0">
+                            <div class="min-w-0 flex-grow sm:flex-grow-0">
+                                <div class="font-black text-slate-900 truncate">${item.name}</div>
+                                <div class="text-[10px] sm:text-xs text-slate-400">LKR ${Number(item.price).toLocaleString()} each</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                            <div class="flex items-center border-2 border-slate-200 rounded-xl bg-slate-50 overflow-hidden">
+                                <button onclick="updateCartQty(${item.id}, -1)" class="px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white hover:bg-slate-100 font-black text-slate-600 transition">-</button>
+                                <span class="px-3 font-black text-xs sm:text-sm text-slate-800">${item.qty}</span>
+                                <button onclick="updateCartQty(${item.id}, 1)" class="px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white hover:bg-slate-100 font-black text-slate-600 transition">+</button>
+                            </div>
+                            <div class="text-right min-w-[80px] sm:min-w-[100px]">
+                                <div class="font-black text-slate-800">LKR ${(item.price * item.qty).toLocaleString()}</div>
+                            </div>
+                            <button onclick="removeFromCart(${item.id})" class="text-rose-500 hover:text-rose-700 p-2 transition" title="Remove Item">
+                                <i class="fa-solid fa-trash-can text-sm"></i>
+                            </button>
+                        </div>
+                    </div>`;
+            });
+            html += `</div><div class="mt-6 pt-4 border-t-2 border-slate-100 flex justify-between items-center"><span class="font-black uppercase text-[10px] sm:text-xs tracking-widest text-slate-400">Grand Total</span><span class="font-black text-xl sm:text-2xl text-amber-600">LKR ${total.toLocaleString()}</span></div><button onclick="proceedToCheckout(${total})" class="w-full mt-6 bg-slate-950 text-white py-3.5 sm:py-4 rounded-xl uppercase font-black tracking-widest hover:bg-amber-600 transition shadow-lg text-xs">Proceed To Checkout</button>`;
+            container.innerHTML = html;
+        }
+
+        function updateCartQty(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            
+            const product = products.find(p => p.id === productId);
+            if (change > 0 && item.qty + change > product.qtyAvailable) {
+                showModal("Limit Reached", `Only ${product.qtyAvailable} items available in stock.`, "error");
+                return;
+            }
+
+            item.qty += change;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartBadge();
+            renderCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartBadge();
+            renderCart();
+        }
+
+        function proceedToCheckout(grandTotal) {
+            if (!currentUser) { showModal("Error", "Please Sign In first to finalize your order.", "error"); navigateTo('login'); return; }
+            
+            for (let item of cart) {
+                const prod = products.find(p => p.id === item.id);
+                if (item.qty > prod.qtyAvailable) {
+                    showModal("Stock Changed", `Sorry, stock level changed for ${item.name}. Please review your cart.`, "error");
+                    return;
+                }
+            }
+
+            document.getElementById('selectedBag').value = cart.map(i => `${i.name} (x${i.qty})`).join(', ');
+            document.getElementById('selectedBagImg').value = cart.length > 0 ? cart[0].img : '';
+            document.getElementById('totalPrice').value = "LKR " + grandTotal.toLocaleString();
+            document.getElementById('custName').value = currentUser.name;
+            document.getElementById('custCity').value = "";
+            
+            document.getElementById('orderedItemsJson').value = JSON.stringify(cart.map(i => ({ id: i.id, qty: i.qty })));
+            navigateTo('checkout');
+        }
+
+        function renderOrderHistory() {
+            const container = document.getElementById('order-history-container');
+            if(!container) return;
+
+            if (!currentUser) {
+                container.innerHTML = `<p class="text-slate-400 text-center py-4 text-xs sm:text-sm">Please log in to view order history.</p>`;
+                return;
+            }
+
+            const myOrders = localOrdersTable.filter(o => o.userEmail === currentUser.email);
+            if (myOrders.length === 0) { 
+                container.innerHTML = `<p class="text-slate-400 text-center py-4 text-xs sm:text-sm">No orders placed yet.</p>`; 
+                return; 
+            }
+            
+            container.innerHTML = myOrders.map((o) => `
+                <div class="p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 font-medium relative text-xs sm:text-sm">
+                    <div class="flex items-center gap-3 sm:gap-4 w-full sm:w-auto">
+                        <img src="${o.itemImg || 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=100&q=80'}" class="w-12 h-12 sm:w-16 sm:h-16 object-cover rounded-xl shadow-sm border bg-white flex-shrink-0">
+                        <div class="min-w-0 flex-grow">
+                            <span class="text-slate-400 text-[9px] sm:text-xs block uppercase font-bold tracking-wider">Order Reference</span>
+                            <span class="text-slate-900 font-black font-mono block">#${o.orderId}</span>
+                            <span class="text-[11px] sm:text-xs text-slate-500 font-medium truncate block mt-0.5">${o.bagDetails || 'Items summary'}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 w-full sm:w-auto border-t sm:border-t-0 pt-3 sm:pt-0">
+                        <div class="sm:text-right">
+                            <span class="text-slate-400 text-[9px] sm:text-xs block uppercase font-bold tracking-wider">Total Amount</span>
+                            <span class="text-amber-600 font-black">${o.totalAmount}</span>
+                        </div>
+                        <button onclick="deleteOrderRecord(${o.orderId})" class="text-rose-500 hover:text-rose-700 p-2 bg-white border rounded-xl shadow-sm hover:shadow transition" title="Clear History Record">
+                            <i class="fa-solid fa-trash-can text-xs sm:text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteOrderRecord(orderId) {
+            if(confirm("Are you sure you want to completely delete this order record from your account history?")) {
+                localOrdersTable = localOrdersTable.filter(o => o.orderId !== orderId);
+                localStorage.setItem('localOrdersTable', JSON.stringify(localOrdersTable));
+                renderOrderHistory();
+                showModal("Record Cleared", "The selected order record has been removed from local history.", "success");
+            }
+        }
+
+        function getBase64(file) { return new Promise((r, j) => { const reader = new FileReader(); reader.readAsDataURL(file); reader.onload = () => r(reader.result.split(',')[1]); reader.onerror = e => j(e); }); }
+
+        async function handleOrderSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const phone = document.getElementById('custPhone').value;
+            const fileInput = document.getElementById('slipFile');
+            const cityValue = document.getElementById('custCity').value.trim();
+            const addressValue = document.getElementById('custAddress').value.trim();
+
+            if (fileInput.files.length === 0) {
+                showModal("Error", "Please select a bank receipt slip file before submitting.", "error");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = "Submitting Order Payload...";
+
+            try {
+                const base64File = await getBase64(fileInput.files[0]);
+                const filename = fileInput.files[0].name;
+                const fullAddress = addressValue + (cityValue ? ", " + cityValue : "");
+
+                const payload = {
+                    userEmail: currentUser.email,
+                    name: document.getElementById('custName').value,
+                    phone: phone,
+                    address: fullAddress,
+                    bagType: document.getElementById('selectedBag').value,
+                    total: document.getElementById('totalPrice').value,
+                    fileData: base64File,
+                    fileName: filename
+                };
+
+                const response = await fetch(ORDER_SCRIPT_URL, { 
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    const itemsJson = document.getElementById('orderedItemsJson').value;
+                    if (itemsJson) {
+                        const orderedItems = JSON.parse(itemsJson);
+                        orderedItems.forEach(item => {
+                            const targetProd = products.find(p => p.id === item.id);
+                            if (targetProd) {
+                                targetProd.qtyAvailable = Math.max(0, targetProd.qtyAvailable - item.qty);
+                            }
+                        });
+                    }
+
+                    localOrdersTable.push({ 
+                        orderId: Math.floor(100000 + Math.random() * 900000), 
+                        userEmail: currentUser.email, 
+                        totalAmount: document.getElementById('totalPrice').value,
+                        itemImg: document.getElementById('selectedBagImg').value,
+                        bagDetails: document.getElementById('selectedBag').value
+                    });
+                    localStorage.setItem('localOrdersTable', JSON.stringify(localOrdersTable));
+
+                    showModal("Success!", "Order submitted successfully to Orders Database.", "success");
+                    document.getElementById('orderForm').reset();
+                    cart = []; 
+                    updateCartBadge(); 
+                    renderProducts(); 
+                    navigateTo('profile');
+                } else {
+                    showModal("Submission Error", result.message || "Failed to save order in Google Sheet.", "error");
+                }
+                
+            } catch (err) { 
+                console.error(err);
+                showModal("Submission Error", "API database payload transfer failed.", "error"); 
+            } finally { 
+                btn.disabled = false; 
+                btn.innerHTML = "Confirm Order"; 
+            }
+        }
+
+        function showModal(t, m, type) { 
+            const modal = document.getElementById('customModal'); 
+            const iconContainer = document.getElementById('modalIcon');
+            document.getElementById('modalTitle').innerText = t; 
+            document.getElementById('modalMessage').innerText = m; 
+            
+            if (type === "success") {
+                iconContainer.className = "w-16 h-16 sm:w-20 sm:h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6";
+                iconContainer.innerHTML = '<i class="fa-solid fa-circle-check text-2xl sm:text-4xl"></i>';
+            } else {
+                iconContainer.className = "w-16 h-16 sm:w-20 sm:h-20 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6";
+                iconContainer.innerHTML = '<i class="fa-solid fa-circle-xmark text-2xl sm:text-4xl"></i>';
+            }
+            
+            modal.classList.remove('hidden'); 
+            modal.classList.add('flex'); 
+        }
+        
+        function closeModal() { 
+            document.getElementById('customModal').classList.remove('flex'); 
+            document.getElementById('customModal').classList.add('hidden'); 
+        }
+
+        updateAuthUI();
+        fetchProductsFromSheet();
+    </script>
+</body>
+</html>
